@@ -48,7 +48,7 @@ export class CssSelectorPlugin extends Plugin {
     }
     get customCssName() {
         const selectedNodes = this.dependencies.selection
-            .getSelectedNodes()
+            .getTargetedNodes()
             .filter(
                 (n) =>
                     n.nodeType === Node.TEXT_NODE &&

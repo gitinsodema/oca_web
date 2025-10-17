@@ -1,7 +1,6 @@
 import {Component, useState} from "@odoo/owl";
 import {Dropdown} from "@web/core/dropdown/dropdown";
 import {DropdownItem} from "@web/core/dropdown/dropdown_item";
-import {toolbarButtonProps} from "@html_editor/main/toolbar/toolbar";
 
 export class CssSelector extends Component {
     static template = "web_editor_class_selector.CssSelector";
@@ -9,7 +8,9 @@ export class CssSelector extends Component {
         getItems: Function,
         getDisplay: Function,
         onSelected: Function,
-        ...toolbarButtonProps,
+        title: {type: [String, Function], optional: true},
+        getSelection: {type: Function, optional: true},
+        isDisabled: {type: [Function, Boolean], optional: true},
     };
     static components = {Dropdown, DropdownItem};
 
