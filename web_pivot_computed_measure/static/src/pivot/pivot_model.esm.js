@@ -31,15 +31,19 @@ patch(PivotModel.prototype, {
      * @returns a promise
      */
     addComputedMeasure(id, field1, field2, operation, name, format) {
-//        Const measure = _.find(this._computed_measures, (item) => {
-//            return (
-//                item.field1 === field1 &&
-//                item.field2 === field2 &&
-//                item.operation === operation
-//            );
-//        });
+        //        Const measure = _.find(this._computed_measures, (item) => {
+        //            return (
+        //                item.field1 === field1 &&
+        //                item.field2 === field2 &&
+        //                item.operation === operation
+        //            );
+        //        });
         const measure = this._computed_measures.find(
-            (item) => item.field1 === field1 && item.field2 === field2 && item.operation === operation)
+            (item) =>
+                item.field1 === field1 &&
+                item.field2 === field2 &&
+                item.operation === operation
+        );
         if (measure) {
             return Promise.resolve();
         }
@@ -135,8 +139,8 @@ patch(PivotModel.prototype, {
             (config && config.metaData.activeMeasures) ||
             this.metaData.activeMeasures ||
             [];
-//        Return _.contains(activeMeasures, field);
-          return activeMeasures.includes(field)
+        //        Return _.contains(activeMeasures, field);
+        return activeMeasures.includes(field);
     },
 
     /**
@@ -202,10 +206,12 @@ patch(PivotModel.prototype, {
     toggleMeasure(fieldName) {
         if (this._isMeasureEnabled(fieldName)) {
             // Mesaure is enabled
-//            const umeasures = _.filter(this._computed_measures, (item) => {
-//                return item.field1 === fieldName || item.field2 === fieldName;
-//            });
-            const umeasures = this._computed_measures.filter((item) => item.field1 === fieldName || item.field2 === fieldName);
+            //            const umeasures = _.filter(this._computed_measures, (item) => {
+            //                return item.field1 === fieldName || item.field2 === fieldName;
+            //            });
+            const umeasures = this._computed_measures.filter(
+                (item) => item.field1 === fieldName || item.field2 === fieldName
+            );
             if (umeasures.length && this._isMeasureEnabled(umeasures[0].id)) {
                 return Promise.reject(
                     this.env._t(
@@ -223,11 +229,11 @@ patch(PivotModel.prototype, {
                 const fieldDef = this.metaData.fields[afield];
                 // Need to check if fieldDef exists to avoid problems with __count
                 if (fieldDef && fieldDef.__computed_id) {
-//                    Const cm = _.find(this._computed_measures, {
-//                        id: fieldDef.__computed_id,
-//                    });
-                    const cm = this._computed_measures.find((cmeasure) =>
-                        cmeasure.id === fieldDef.__computed_id
+                    //                    Const cm = _.find(this._computed_measures, {
+                    //                        id: fieldDef.__computed_id,
+                    //                    });
+                    const cm = this._computed_measures.find(
+                        (cmeasure) => cmeasure.id === fieldDef.__computed_id
                     );
                     toAnalyze.push(cm.field1, cm.field2);
                     const toEnableFields = [];
@@ -245,7 +251,7 @@ patch(PivotModel.prototype, {
                 this._activeMeasures(
                     // Transform the array of arrays to a simple array.
                     // [1, [2, 3]] => [1, 2, 3]
-//                    _.flatten(toEnable.reverse())
+                    //                    _.flatten(toEnable.reverse())
                     toEnable.flat(Infinity)
                 );
             }
@@ -285,8 +291,9 @@ patch(PivotModel.prototype, {
         for (const fieldName of fieldNames) {
             const field = this.metaData.fields[fieldName];
             if (field.__computed_id) {
-                const cm = this._computed_measures.find((cmeasure) =>
-                    cmeasure.id === field.__computed_id);
+                const cm = this._computed_measures.find(
+                    (cmeasure) => cmeasure.id === field.__computed_id
+                );
                 if (!cm) {
                     delete this.metaData.fields[fieldName];
                     delete this.metaData.measures[fieldName];

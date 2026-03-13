@@ -20,7 +20,7 @@ Web Pivot Computed Measure
     :target: https://github.com/OCA/web/tree/17.0/web_pivot_computed_measure
     :alt: OCA/web
 .. |badge4| image:: https://img.shields.io/badge/weblate-Translate%20me-F47D42.png
-    :target: https://translation.odoo-community.org/projects/web-16-0/web-16-0-web_pivot_computed_measure
+    :target: https://translation.odoo-community.org/projects/web-17-0/web-17-0-web_pivot_computed_measure
     :alt: Translate me on Weblate
 .. |badge5| image:: https://img.shields.io/badge/runboat-Try%20me-875A7B.png
     :target: https://runboat.odoo-community.org/builds?repo=OCA/web&target_branch=17.0
@@ -38,37 +38,48 @@ Adds support for computed measures on the pivot view.
 Usage
 =====
 
-Go to pivot view and click on the "Measures" menu, you will see
-a new option called 'Computed Measure'.
+Go to pivot view and click on the "Measures" menu, you will see a new
+option called 'Computed Measure'.
 
 You have the follow options to create a 'computed measure':
- - Measure 1: Used in 'operation formula' as 'm1'
- - Measure 2: Used in 'operation formula' as 'm2'
- - Operation: The formula
-    - Sum: m1 + m2
-    - Sub: m1 - m2
-    - Mult: m1 * m2
-    - Div: m1 / m2 (Format: Float)
-    - Perc m1 / m2 (Format: Percentage)
-    - Custom: Special option only visible in debug mode to write a custom formula.
- - Name: The name of the new measure (emtpy = auto-generated)
- - Format: How will the value be printed
-    - Integer
-    - Float
-    - Percentage (value * 100)
- - Formula*: Custom operation formula
-    These formula is evaluated using 'PY.eval'
 
-These computed measures can be mixed (You can reuse it to make new computed measures) and saved as favorites.
+- Measure 1: Used in 'operation formula' as 'm1'
 
-Notice that "measures/computed measures" involved in an active 'computed measure'
-can't be deactivated until you have deactivate the 'computed measure'.
+- Measure 2: Used in 'operation formula' as 'm2'
+
+- Operation: The formula
+
+  - Sum: m1 + m2
+  - Sub: m1 - m2
+  - Mult: m1 \* m2
+  - Div: m1 / m2 (Format: Float)
+  - Perc m1 / m2 (Format: Percentage)
+  - Custom: Special option only visible in debug mode to write a custom
+    formula.
+
+- Name: The name of the new measure (emtpy = auto-generated)
+
+- Format: How will the value be printed
+
+  - Integer
+  - Float
+  - Percentage (value \* 100)
+
+- | Formula\*: Custom operation formula
+  | These formula is evaluated using 'PY.eval'
+
+These computed measures can be mixed (You can reuse it to make new
+computed measures) and saved as favorites.
+
+Notice that "measures/computed measures" involved in an active 'computed
+measure' can't be deactivated until you have deactivate the 'computed
+measure'.
 
 Known issues / Roadmap
 ======================
 
-#. Add support to define a style for a computed measure (ex. colored)
-#. Use t-model to data-binding instead of jquery selectors
+1. Add support to define a style for a computed measure (ex. colored)
+2. Use t-model to data-binding instead of jquery selectors
 
 Bug Tracker
 ===========
@@ -84,26 +95,26 @@ Credits
 =======
 
 Authors
-~~~~~~~
+-------
 
 * Tecnativa
 
 Contributors
-~~~~~~~~~~~~
+------------
 
-* `Tecnativa <https://www.tecnativa.com/>`_:
+- `Tecnativa <https://www.tecnativa.com/>`__:
 
-  * Alexandre D. Díaz
-  * Pedro M. Baeza
-  * Ernesto Tejeda
-  * Carlos Roca
+  - Alexandre D. Díaz
+  - Pedro M. Baeza
+  - Ernesto Tejeda
+  - Carlos Roca
 
-* `TradeSolutions.Digital GmbH <https://www.tradesolutions.digital/>`_:
+- `TradeSolutions.Digital GmbH <https://www.tradesolutions.digital/>`_:
 
   * Mitul Shah
 
 Maintainers
-~~~~~~~~~~~
+-----------
 
 This module is maintained by the OCA.
 

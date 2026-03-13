@@ -18,5 +18,3 @@ patch(PivotController.prototype, {
         return res;
     },
 });
-
-
