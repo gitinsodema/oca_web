@@ -167,6 +167,7 @@ class ResCompany(models.Model):
     def write(self, values):
         if not self.env.context.get("ignore_company_color", False):
             fields_to_check = (
+                "company_colors",
                 "color_navbar_bg",
                 "color_navbar_bg_hover",
                 "color_navbar_text",
@@ -182,6 +183,10 @@ class ResCompany(models.Model):
         else:
             result = super().write(values)
         return result
+
+    def button_reset_colors(self):
+        self.ensure_one()
+        self.write({"company_colors": {}})
 
     def button_compute_color(self):
         self.ensure_one()
