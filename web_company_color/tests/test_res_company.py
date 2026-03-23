@@ -95,6 +95,10 @@ class TestResCompany(common.TransactionCase):
             }
         )
         company.button_reset_colors()
+        company.invalidate_recordset()
+        self.assertEqual(
+            company.company_colors, {}, "company_colors should be empty after reset"
+        )
         self.assertFalse(company.color_navbar_bg, "color_navbar_bg should be reset")
         self.assertFalse(
             company.color_navbar_bg_hover, "color_navbar_bg_hover should be reset"
@@ -112,8 +116,12 @@ class TestResCompany(common.TransactionCase):
         self.assertFalse(
             company.color_submenu_text, "color_submenu_text should be reset"
         )
-        self.assertFalse(
-            company.company_colors, "company_colors should be empty after reset"
+        attachment = self.env["ir.attachment"].search(
+            [("url", "=", company.scss_get_url())]
+        )
+        css = base64.b64decode(attachment.datas).decode()
+        self.assertNotIn(
+            "#111111", css, "SCSS should not contain old colors after reset"
         )
 
     def test_compiled_scss(self):
