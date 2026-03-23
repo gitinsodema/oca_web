@@ -185,19 +185,7 @@ class ResCompany(models.Model):
 
     def button_reset_colors(self):
         self.ensure_one()
-        self.write(
-            {
-                "color_navbar_bg": False,
-                "color_navbar_bg_hover": False,
-                "color_navbar_text": False,
-                "color_button_bg": False,
-                "color_button_bg_hover": False,
-                "color_button_text": False,
-                "color_link_text": False,
-                "color_link_text_hover": False,
-                "color_submenu_text": False,
-            }
-        )
+        self.write({"company_colors": {}})
 
     def button_compute_color(self):
         self.ensure_one()
